@@ -14,7 +14,7 @@
     - Minecraft Manager:
         icon: minecraft.png
         href: https://mc-manager.internal.apogee-dev.com
-        description: minecraft Server Manager
+        description: Minecraft Server Manager
     - Webhook Tester:
         icon: webhook.png
         href: https://offsite.apogee-dev.com/webhook-tester
@@ -23,6 +23,10 @@
         icon: https://colloquy.apogee-dev.com/app-logo-128x128.png
         href: https://colloquy.apogee-dev.com
         description: Manage communication across platforms.
+    - Email Ingestion:
+        icon: https://email-console.apogee-dev.com/favicon.svg
+        href: https://email-console.apogee-dev.com/
+        description: Email Ingestion Gateway Console, central place for forwarding email to support apps.
 
 - Infrastructure:
     - Traefik:
