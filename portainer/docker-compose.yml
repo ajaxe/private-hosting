@@ -3,7 +3,7 @@ include:
 
 services:
   portainer:
-    image: portainer/portainer-ce:latest
+    image: portainer/portainer-ce:2.45.4-alpine
     extends:
       file: ../compose.base.yml
       service: x-base-service
@@ -17,3 +17,7 @@ services:
       - "${HOSTING_DIR}/portainer/secrets:/secrets"
       - "${HOSTING_DIR}/local_ssl_certs:/certs"
     container_name: portainer # not supported in swarm mode
+    deploy:
+      resources:
+        limits:
+          memory: 1g

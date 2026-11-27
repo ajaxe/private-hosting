@@ -48,10 +48,9 @@ services:
       - traefik.http.services.email-ingestion-api.loadbalancer.server.port=8080
       #- traefik.http.services.email-ingestion-api.loadbalancer.healthcheck.path=/healthcheck/ready
 
-  email-ingest-frontend:
-    <<: *base-app
-    image: apogee-dev/email-ingestion-spa:local
-    container_name: email-ingestion-frontend
+  email-ingest-bff:
+    image: apogee-dev/bff-yarp-proxy:local
+    container_name: email-ingestion-bff
     profiles:
       - apps
     extends:
@@ -70,14 +69,27 @@ services:
       - traefik.enable=true
       - traefik.docker.network=public-proxy
       # Create a router for all other traffic (the SPA)
-      - traefik.http.routers.email-ingestion-frontend.rule=Host(`email-console.apogee-dev.com`)  && !PathPrefix(`/healthcheck/`)
-      - traefik.http.routers.email-ingestion-frontend.service=email-ingestion-frontend
-      - traefik.http.routers.email-ingestion-frontend.entrypoints=websecured
-      - traefik.http.routers.email-ingestion-frontend.tls=true
-      - traefik.http.routers.email-ingestion-frontend.tls.certresolver=default
-      - traefik.http.routers.email-ingestion-frontend.tls.domains[0].main=*.apogee-dev.com
-      - traefik.http.routers.email-ingestion-frontend.tls.domains[0].sans=apogee-dev.com
-      - traefik.http.services.email-ingestion-frontend.loadbalancer.server.port=5000
+      - traefik.http.routers.email-ingestion-bff.rule=Host(`email-console.apogee-dev.com`)  && !PathPrefix(`/healthcheck/`)
+      - traefik.http.routers.email-ingestion-bff.service=email-ingestion-bff
+      - traefik.http.routers.email-ingestion-bff.entrypoints=websecured
+      - traefik.http.routers.email-ingestion-bff.tls=true
+      - traefik.http.routers.email-ingestion-bff.tls.certresolver=default
+      - traefik.http.routers.email-ingestion-bff.tls.domains[0].main=*.apogee-dev.com
+      - traefik.http.routers.email-ingestion-bff.tls.domains[0].sans=apogee-dev.com
+      - traefik.http.services.email-ingestion-bff.loadbalancer.server.port=5000
+
+  email-ingest-frontend:
+    <<: *base-app
+    image: apogee-dev/email-ingestion-spa:local
+    container_name: email-ingestion-frontend
+    profiles:
+      - apps
+    extends:
+      file: ../compose.base.yml
+      service: x-base-service
+    volumes:
+      
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
 
   # 2. Background Worker (Queue processing, parsing, async jobs)
   email-ingest-worker:
