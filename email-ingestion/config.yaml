@@ -41,5 +41,5 @@ auth:
     token_ttl_minutes: 1440
   oidc:
     authority: https://idsrv-1.apogee-dev.com/
-    client_id: 7ca8b353-d2ed-42ce-abc6-8d32c5bfd4d5
+    client_id: a46d8f6d-ce57-4077-8402-aced0e1a139c
     jwks_uri: https://idsrv-1.apogee-dev.com/.well-known/jwks
